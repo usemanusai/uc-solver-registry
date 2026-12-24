@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/usemanusai/uc-solver-registry/main/schema/extension.schema.json",
+  "title": "UC solver or capture extension",
+  "description": "One browser extension the UC-2 validator can install. A record names where the extension comes from, what it can do, and when it should be preferred.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "name", "version", "kind", "source", "capabilities", "priority", "notes"],
+  "properties": {
+    "slug": {
+      "description": "Stable identifier. Kebab-case, unique across the registry, and the name of this file.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "name": {
+      "description": "Human name, as the extension calls itself.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "version": {
+      "description": "Extension version this record describes.",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "kind": {
+      "description": "solver fills or clears a challenge; capture reports page state and never fills.",
+      "type": "string",
+      "enum": ["solver", "capture"]
+    },
+    "source": {
+      "description": "Where the extension comes from.",
+      "oneOf": [
+        { "$ref": "#/$defs/storeSource" },
+        { "$ref": "#/$defs/localSource" },
+        { "$ref": "#/$defs/artifactSource" }
+      ]
+    },
+    "capabilities": {
+      "description": "What the extension can do. A capture record may only claim capture and detection.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "recaptcha",
+          "hcaptcha",
+          "turnstile",
+          "image_text",
+          "image_grid",
+          "numeric_text",
+          "slider",
+          "detection",
+          "site_autofill",
+          "capture"
+        ]
+      }
+    },
+    "priority": {
+      "description": "Rotation preference. Lower is attempted first.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "host_patterns": {
+      "description": "Host suffixes the extension works on. Empty means every host.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 },
+      "default": []
+    },
+    "secret_fields": {
+      "description": "Operator-provided values the extension cannot run without.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "gemini_api_key",
+          "cloud_vision_api_key",
+          "custom_model",
+          "byok_provider",
+          "byok_api_key",
+          "byok_model",
+          "byok_base_url"
+        ]
+      },
+      "default": []
+    },
+    "bundle_patches": {
+      "description": "Rewrites applied to the bundled JavaScript at unpack time. Only meaningful for a packaged source.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["find", "replace", "label"],
+        "properties": {
+          "find": { "type": "string", "minLength": 1 },
+          "replace": { "type": "string" },
+          "label": { "type": "string", "minLength": 1 }
+        }
+      },
+      "default": []
+    },
+    "notes": {
+      "description": "Why the extension sits at this position, for operator context.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "maintainer": {
+      "description": "Who owns this record.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "min_uc_version": {
+      "description": "Oldest UC-2 release that understands this record.",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    }
+  },
+  "$defs": {
+    "storeSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "const": "store" },
+        "id": {
+          "description": "Chrome Web Store extension ID: 32 characters from a to p.",
+          "type": "string",
+          "pattern": "^[a-p]{32}$"
+        },
+        "url": {
+          "description": "Listing URL. Derived from the ID when omitted.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      }
+    },
+    "localSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "path"],
+      "properties": {
+        "type": { "const": "local" },
+        "path": {
+          "description": "Unpacked directory on the operator's machine. A leading %USERPROFILE% or ~ expands to the home directory.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        }
+      }
+    },
+    "artifactSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "url", "sha256", "format"],
+      "properties": {
+        "type": { "const": "artifact" },
+        "url": {
+          "description": "Direct download for the package. Any HTTPS host: a GitHub release, an object store, a self-hosted server.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "sha256": {
+          "description": "Lowercase hex SHA-256 of the package. CI downloads the URL and refuses a mismatch.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "format": {
+          "description": "crx is a signed Chrome package; zip is an unpacked extension archive.",
+          "type": "string",
+          "enum": ["crx", "zip"]
+        },
+        "size_bytes": {
+          "description": "Expected package size, when known.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

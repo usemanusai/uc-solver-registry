@@ -1,0 +1,46 @@
+{
+  "slug": "captcha-helper",
+  "name": "Captcha Helper",
+  "version": "2.0.0",
+  "kind": "solver",
+  "source": {
+    "type": "store",
+    "id": "jdpjgicecfidnfbpfdnihpjhpjcahada",
+    "url": "https://chromewebstore.google.com/detail/captcha-helper/jdpjgicecfidnfbpfdnihpjhpjcahada"
+  },
+  "capabilities": [
+    "image_text",
+    "numeric_text",
+    "image_grid",
+    "slider",
+    "detection"
+  ],
+  "priority": 20,
+  "host_patterns": [],
+  "secret_fields": [],
+  "bundle_patches": [
+    {
+      "find": "sliderAccessMode:`selected`",
+      "replace": "sliderAccessMode:`all`",
+      "label": "slider access over all sites"
+    },
+    {
+      "find": "accessMode:`selected`",
+      "replace": "accessMode:`all`",
+      "label": "recognition access over all sites"
+    },
+    {
+      "find": "copyOnNoField:!1,autoFill:!0,directFill:!1",
+      "replace": "copyOnNoField:!0,autoFill:!0,directFill:!0",
+      "label": "copy-without-field and direct fill"
+    },
+    {
+      "find": "onboardingComplete:!1}",
+      "replace": "onboardingComplete:!0}",
+      "label": "onboarding complete"
+    }
+  ],
+  "notes": "Offline recognition of static text, arithmetic, grids, and sliders. The bundle patches were authored against 1.4.1 and still apply to 2.0.0; CI re-checks them on every run.",
+  "maintainer": "usemanusai",
+  "min_uc_version": "2.0.0"
+}

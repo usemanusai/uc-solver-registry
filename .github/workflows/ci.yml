@@ -1,0 +1,60 @@
+name: ci
+
+# Every pull request that touches a record has to prove three things before it
+# can merge: the record matches the schema, the set is coherent, and the package
+# it names is really the package it describes. The third is the slow one — it
+# downloads from the Chrome Web Store — so it runs as its own job and can be
+# re-run on its own when a store is having a bad day.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  registry:
+    name: Schema and index
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Validate every record
+        run: npm run validate
+
+      - name: The committed index is current
+        run: npm run build:check
+
+  packages:
+    name: Packages match their records
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Download every package and read its manifest back
+        run: npm run verify

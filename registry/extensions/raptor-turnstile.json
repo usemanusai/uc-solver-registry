@@ -1,0 +1,22 @@
+{
+  "slug": "raptor-turnstile",
+  "name": "Captcha Plugin: Turnstile Solver by Raptor",
+  "version": "0.0.21",
+  "kind": "solver",
+  "source": {
+    "type": "store",
+    "id": "ijmhjekchmipnifjiahkapifokdffffo",
+    "url": "https://chromewebstore.google.com/detail/captcha-plugin-turnstile/ijmhjekchmipnifjiahkapifokdffffo"
+  },
+  "capabilities": [
+    "turnstile",
+    "detection"
+  ],
+  "priority": 12,
+  "host_patterns": [],
+  "secret_fields": [],
+  "bundle_patches": [],
+  "notes": "Dedicated Cloudflare Turnstile solver using a debugger session.",
+  "maintainer": "usemanusai",
+  "min_uc_version": "2.0.0"
+}

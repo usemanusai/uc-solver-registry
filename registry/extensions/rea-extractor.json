@@ -1,0 +1,21 @@
+{
+  "slug": "rea-extractor",
+  "name": "REA Polymorphic Network, CSS, API & Full-Spectrum Extractor",
+  "version": "4.4.0",
+  "kind": "capture",
+  "source": {
+    "type": "local",
+    "path": "%USERPROFILE%\\.mcp\rea-chrome-extension"
+  },
+  "capabilities": [
+    "capture",
+    "detection"
+  ],
+  "priority": 36,
+  "host_patterns": [],
+  "secret_fields": [],
+  "bundle_patches": [],
+  "notes": "Local unpacked capture suite: HAR, 6-strategy CSS selectors, API/OpenAPI, DOM, storage, post-login page snapshots, and passive anti-bot detection. Never fills a field; UC fills logins itself.",
+  "maintainer": "usemanusai",
+  "min_uc_version": "2.0.0"
+}

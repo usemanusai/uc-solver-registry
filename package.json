@@ -1,0 +1,22 @@
+{
+  "name": "uc-solver-registry",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The catalogue of solver and capture extensions the UC-2 validator installs, with the CI that validates and publishes it.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build-index.mjs",
+    "build:check": "node scripts/build-index.mjs --check",
+    "verify": "node scripts/verify-artifact.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "fflate": "^0.8.2"
+  }
+}

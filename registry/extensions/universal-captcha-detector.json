@@ -1,0 +1,21 @@
+{
+  "slug": "universal-captcha-detector",
+  "name": "Universal CAPTCHA Detector",
+  "version": "1.0.0",
+  "kind": "solver",
+  "source": {
+    "type": "store",
+    "id": "hkcccjmddpbainifnoomlihpiolmkkpi",
+    "url": "https://chromewebstore.google.com/detail/universal-captcha-detecto/hkcccjmddpbainifnoomlihpiolmkkpi"
+  },
+  "capabilities": [
+    "detection"
+  ],
+  "priority": 40,
+  "host_patterns": [],
+  "secret_fields": [],
+  "bundle_patches": [],
+  "notes": "Detection-only fallback used to classify an unknown challenge.",
+  "maintainer": "usemanusai",
+  "min_uc_version": "2.0.0"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "auto-captcha-llm",
+  "name": "Auto CAPTCHA with LLM",
+  "version": "3.0.3",
+  "kind": "solver",
+  "source": {
+    "type": "store",
+    "id": "opmhaocokfchpadepjolomhlgeopjdgo",
+    "url": "https://chromewebstore.google.com/detail/auto-captcha-with-llm/opmhaocokfchpadepjolomhlgeopjdgo"
+  },
+  "capabilities": [
+    "numeric_text",
+    "image_text"
+  ],
+  "priority": 32,
+  "host_patterns": [],
+  "secret_fields": [
+    "byok_provider",
+    "byok_api_key",
+    "byok_model"
+  ],
+  "bundle_patches": [],
+  "notes": "Universal BYOK vision adapter (23 providers) injected at unpack; needs a key and per-host selectors.",
+  "maintainer": "usemanusai",
+  "min_uc_version": "2.0.0"
+}

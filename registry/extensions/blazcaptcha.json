@@ -1,0 +1,22 @@
+{
+  "slug": "blazcaptcha",
+  "name": "BlazCaptcha: Free and Lightweight Image Captcha Solver",
+  "version": "1.2.0",
+  "kind": "solver",
+  "source": {
+    "type": "store",
+    "id": "gkmfeoalfalpfokmllngkdolbahpjjba",
+    "url": "https://chromewebstore.google.com/detail/blazcaptcha-free-and-ligh/gkmfeoalfalpfokmllngkdolbahpjjba"
+  },
+  "capabilities": [
+    "image_text",
+    "detection"
+  ],
+  "priority": 28,
+  "host_patterns": [],
+  "secret_fields": [],
+  "bundle_patches": [],
+  "notes": "Lightweight WASM OCR with auto-detect on suspicious images.",
+  "maintainer": "usemanusai",
+  "min_uc_version": "2.0.0"
+}

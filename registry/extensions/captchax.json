@@ -1,0 +1,22 @@
+{
+  "slug": "captchax",
+  "name": "CaptchaX - Auto CAPTCHA Recognition",
+  "version": "1.2.7",
+  "kind": "solver",
+  "source": {
+    "type": "store",
+    "id": "chfieifmclkhjakoadihfkiengbokicf",
+    "url": "https://chromewebstore.google.com/detail/captchax-auto-captcha-rec/chfieifmclkhjakoadihfkiengbokicf"
+  },
+  "capabilities": [
+    "image_text",
+    "detection"
+  ],
+  "priority": 24,
+  "host_patterns": [],
+  "secret_fields": [],
+  "bundle_patches": [],
+  "notes": "Heuristic CAPTCHA detection with an on-device Tesseract OCR pass.",
+  "maintainer": "usemanusai",
+  "min_uc_version": "2.0.0"
+}

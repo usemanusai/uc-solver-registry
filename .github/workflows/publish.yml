@@ -1,0 +1,78 @@
+name: publish
+
+# Publishing is a snapshot, not a deploy. `registry/index.json` on `main` is the
+# live catalogue — UC-2 fetches it from raw.githubusercontent.com — and this
+# workflow cuts a dated, immutable copy as a release asset so a consumer can pin
+# a known-good catalogue instead of tracking `main`.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "registry/**"
+      - "schema/**"
+      - "scripts/**"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish; defaults to registry-<UTC date>"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Cut a registry snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Validate every record
+        run: npm run validate
+
+      - name: The committed index is current
+        run: npm run build:check
+
+      - name: Download every package and read its manifest back
+        run: npm run verify
+
+      - name: Resolve the tag
+        id: tag
+        run: |
+          tag="${{ inputs.tag }}"
+          if [ -z "$tag" ]; then
+            tag="registry-$(date -u +%Y.%m.%d)"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Publishing $tag"
+
+      - name: Publish the index as a release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" registry/index.json --clobber
+          else
+            gh release create "$TAG" registry/index.json \
+              --title "Registry snapshot $TAG" \
+              --notes "The solver and capture catalogue as of $(date -u +%Y-%m-%dT%H:%M:%SZ). Pin this tag to consume a fixed catalogue; track \`main\` to follow it."
+          fi

@@ -1,0 +1,187 @@
+{
+  "count": 7,
+  "extensions": [
+    {
+      "bundle_patches": [],
+      "capabilities": [
+        "turnstile",
+        "detection"
+      ],
+      "host_patterns": [],
+      "kind": "solver",
+      "maintainer": "usemanusai",
+      "min_uc_version": "2.0.0",
+      "name": "Captcha Plugin: Turnstile Solver by Raptor",
+      "notes": "Dedicated Cloudflare Turnstile solver using a debugger session.",
+      "priority": 12,
+      "secret_fields": [],
+      "slug": "raptor-turnstile",
+      "source": {
+        "id": "ijmhjekchmipnifjiahkapifokdffffo",
+        "type": "store",
+        "url": "https://chromewebstore.google.com/detail/captcha-plugin-turnstile/ijmhjekchmipnifjiahkapifokdffffo"
+      },
+      "version": "0.0.21"
+    },
+    {
+      "bundle_patches": [
+        {
+          "find": "sliderAccessMode:`selected`",
+          "label": "slider access over all sites",
+          "replace": "sliderAccessMode:`all`"
+        },
+        {
+          "find": "accessMode:`selected`",
+          "label": "recognition access over all sites",
+          "replace": "accessMode:`all`"
+        },
+        {
+          "find": "copyOnNoField:!1,autoFill:!0,directFill:!1",
+          "label": "copy-without-field and direct fill",
+          "replace": "copyOnNoField:!0,autoFill:!0,directFill:!0"
+        },
+        {
+          "find": "onboardingComplete:!1}",
+          "label": "onboarding complete",
+          "replace": "onboardingComplete:!0}"
+        }
+      ],
+      "capabilities": [
+        "image_text",
+        "numeric_text",
+        "image_grid",
+        "slider",
+        "detection"
+      ],
+      "host_patterns": [],
+      "kind": "solver",
+      "maintainer": "usemanusai",
+      "min_uc_version": "2.0.0",
+      "name": "Captcha Helper",
+      "notes": "Offline recognition of static text, arithmetic, grids, and sliders. The bundle patches were authored against 1.4.1 and still apply to 2.0.0; CI re-checks them on every run.",
+      "priority": 20,
+      "secret_fields": [],
+      "slug": "captcha-helper",
+      "source": {
+        "id": "jdpjgicecfidnfbpfdnihpjhpjcahada",
+        "type": "store",
+        "url": "https://chromewebstore.google.com/detail/captcha-helper/jdpjgicecfidnfbpfdnihpjhpjcahada"
+      },
+      "version": "2.0.0"
+    },
+    {
+      "bundle_patches": [],
+      "capabilities": [
+        "image_text",
+        "detection"
+      ],
+      "host_patterns": [],
+      "kind": "solver",
+      "maintainer": "usemanusai",
+      "min_uc_version": "2.0.0",
+      "name": "CaptchaX - Auto CAPTCHA Recognition",
+      "notes": "Heuristic CAPTCHA detection with an on-device Tesseract OCR pass.",
+      "priority": 24,
+      "secret_fields": [],
+      "slug": "captchax",
+      "source": {
+        "id": "chfieifmclkhjakoadihfkiengbokicf",
+        "type": "store",
+        "url": "https://chromewebstore.google.com/detail/captchax-auto-captcha-rec/chfieifmclkhjakoadihfkiengbokicf"
+      },
+      "version": "1.2.7"
+    },
+    {
+      "bundle_patches": [],
+      "capabilities": [
+        "image_text",
+        "detection"
+      ],
+      "host_patterns": [],
+      "kind": "solver",
+      "maintainer": "usemanusai",
+      "min_uc_version": "2.0.0",
+      "name": "BlazCaptcha: Free and Lightweight Image Captcha Solver",
+      "notes": "Lightweight WASM OCR with auto-detect on suspicious images.",
+      "priority": 28,
+      "secret_fields": [],
+      "slug": "blazcaptcha",
+      "source": {
+        "id": "gkmfeoalfalpfokmllngkdolbahpjjba",
+        "type": "store",
+        "url": "https://chromewebstore.google.com/detail/blazcaptcha-free-and-ligh/gkmfeoalfalpfokmllngkdolbahpjjba"
+      },
+      "version": "1.2.0"
+    },
+    {
+      "bundle_patches": [],
+      "capabilities": [
+        "numeric_text",
+        "image_text"
+      ],
+      "host_patterns": [],
+      "kind": "solver",
+      "maintainer": "usemanusai",
+      "min_uc_version": "2.0.0",
+      "name": "Auto CAPTCHA with LLM",
+      "notes": "Universal BYOK vision adapter (23 providers) injected at unpack; needs a key and per-host selectors.",
+      "priority": 32,
+      "secret_fields": [
+        "byok_provider",
+        "byok_api_key",
+        "byok_model"
+      ],
+      "slug": "auto-captcha-llm",
+      "source": {
+        "id": "opmhaocokfchpadepjolomhlgeopjdgo",
+        "type": "store",
+        "url": "https://chromewebstore.google.com/detail/auto-captcha-with-llm/opmhaocokfchpadepjolomhlgeopjdgo"
+      },
+      "version": "3.0.3"
+    },
+    {
+      "bundle_patches": [],
+      "capabilities": [
+        "capture",
+        "detection"
+      ],
+      "host_patterns": [],
+      "kind": "capture",
+      "maintainer": "usemanusai",
+      "min_uc_version": "2.0.0",
+      "name": "REA Polymorphic Network, CSS, API & Full-Spectrum Extractor",
+      "notes": "Local unpacked capture suite: HAR, 6-strategy CSS selectors, API/OpenAPI, DOM, storage, post-login page snapshots, and passive anti-bot detection. Never fills a field; UC fills logins itself.",
+      "priority": 36,
+      "secret_fields": [],
+      "slug": "rea-extractor",
+      "source": {
+        "path": "%USERPROFILE%\\.mcp\rea-chrome-extension",
+        "type": "local"
+      },
+      "version": "4.4.0"
+    },
+    {
+      "bundle_patches": [],
+      "capabilities": [
+        "detection"
+      ],
+      "host_patterns": [],
+      "kind": "solver",
+      "maintainer": "usemanusai",
+      "min_uc_version": "2.0.0",
+      "name": "Universal CAPTCHA Detector",
+      "notes": "Detection-only fallback used to classify an unknown challenge.",
+      "priority": 40,
+      "secret_fields": [],
+      "slug": "universal-captcha-detector",
+      "source": {
+        "id": "hkcccjmddpbainifnoomlihpiolmkkpi",
+        "type": "store",
+        "url": "https://chromewebstore.google.com/detail/universal-captcha-detecto/hkcccjmddpbainifnoomlihpiolmkkpi"
+      },
+      "version": "1.0.0"
+    }
+  ],
+  "generated_at": "2026-12-24T08:33:39.048Z",
+  "schema_version": 1
+}
