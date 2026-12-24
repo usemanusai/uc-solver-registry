@@ -150,13 +150,16 @@
       "maintainer": "usemanusai",
       "min_uc_version": "2.0.0",
       "name": "REA Polymorphic Network, CSS, API & Full-Spectrum Extractor",
-      "notes": "Local unpacked capture suite: HAR, 6-strategy CSS selectors, API/OpenAPI, DOM, storage, post-login page snapshots, and passive anti-bot detection. Never fills a field; UC fills logins itself.",
+      "notes": "Published capture suite: HAR, 6-strategy CSS selectors, API/OpenAPI, DOM, storage, post-login page snapshots, and passive anti-bot detection. Never fills a field; UC fills logins itself. The archive is pinned by digest, so a replaced asset fails CI.",
       "priority": 36,
       "secret_fields": [],
       "slug": "rea-extractor",
       "source": {
-        "path": "%USERPROFILE%\\.mcp\rea-chrome-extension",
-        "type": "local"
+        "format": "zip",
+        "sha256": "114e80b149ca278025c8a17f5b9f5bf52b3fa4f489a3b8a992b35fb9a0199d63",
+        "size_bytes": 419126,
+        "type": "artifact",
+        "url": "https://github.com/usemanusai/uc-solver-registry/releases/download/rea-v4.4.0/rea-extractor-4.4.0.zip"
       },
       "version": "4.4.0"
     },
@@ -182,6 +185,6 @@
       "version": "1.0.0"
     }
   ],
-  "generated_at": "2026-12-24T08:33:39.048Z",
+  "generated_at": "2026-12-24T09:33:16.845Z",
   "schema_version": 1
 }

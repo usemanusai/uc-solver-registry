@@ -4,8 +4,11 @@
   "version": "4.4.0",
   "kind": "capture",
   "source": {
-    "type": "local",
-    "path": "%USERPROFILE%\\.mcp\rea-chrome-extension"
+    "type": "artifact",
+    "url": "https://github.com/usemanusai/uc-solver-registry/releases/download/rea-v4.4.0/rea-extractor-4.4.0.zip",
+    "sha256": "114e80b149ca278025c8a17f5b9f5bf52b3fa4f489a3b8a992b35fb9a0199d63",
+    "format": "zip",
+    "size_bytes": 419126
   },
   "capabilities": [
     "capture",
@@ -15,7 +18,7 @@
   "host_patterns": [],
   "secret_fields": [],
   "bundle_patches": [],
-  "notes": "Local unpacked capture suite: HAR, 6-strategy CSS selectors, API/OpenAPI, DOM, storage, post-login page snapshots, and passive anti-bot detection. Never fills a field; UC fills logins itself.",
+  "notes": "Published capture suite: HAR, 6-strategy CSS selectors, API/OpenAPI, DOM, storage, post-login page snapshots, and passive anti-bot detection. Never fills a field; UC fills logins itself. The archive is pinned by digest, so a replaced asset fails CI.",
   "maintainer": "usemanusai",
   "min_uc_version": "2.0.0"
 }

@@ -14,7 +14,7 @@ A record says where its extension comes from. Nothing here assumes the Chrome We
 | `artifact` | A direct HTTPS URL to a `.crx` or `.zip`, with a pinned SHA-256. Any host: a GitHub release, an object store, a self-hosted server. | Anyone |
 | `local` | An unpacked directory on the operator's machine. `%USERPROFILE%` and `~` expand to the home directory. | The operator's own build |
 
-`artifact` is the one that matters for a private extension: publish the package wherever you like, pin its digest here, and the validator installs it without a store listing.
+`artifact` is the one that matters for a private extension: publish the package wherever you like, pin its digest here, and the validator installs it without a store listing. The `rea-extractor` record is the worked example — its archive is attached to the [rea-v4.4.0 release](https://github.com/usemanusai/uc-solver-registry/releases/tag/rea-v4.4.0) in this repository, and the record pins its SHA-256.
 
 ## Adding an extension
 
