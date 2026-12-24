@@ -72,8 +72,21 @@ describe("the committed registry", () => {
     const capture = committed.extensions.filter((value) => value.kind === "capture");
     assert.equal(capture.length, 1);
     assert.equal(capture[0].slug, "rea-extractor");
-    assert.equal(capture[0].source.type, "local");
     assert.ok(capture[0].capabilities.includes("capture"));
+    assert.notEqual(
+      capture[0].source.type,
+      "store",
+      "the capture suite has no store listing"
+    );
+  });
+
+  it("pins the published capture archive by digest", async () => {
+    const committed = JSON.parse(await readFile(INDEX_PATH, "utf-8"));
+    const capture = committed.extensions.find((value) => value.slug === "rea-extractor");
+    assert.equal(capture.source.type, "artifact");
+    assert.match(capture.source.url, /^https:\/\//);
+    assert.match(capture.source.sha256, /^[0-9a-f]{64}$/);
+    assert.ok(["crx", "zip"].includes(capture.source.format));
   });
 });
 
