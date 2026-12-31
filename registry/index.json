@@ -1,5 +1,5 @@
 {
-  "count": 7,
+  "count": 8,
   "extensions": [
     {
       "bundle_patches": [],
@@ -22,6 +22,27 @@
         "url": "https://chromewebstore.google.com/detail/captcha-plugin-turnstile/ijmhjekchmipnifjiahkapifokdffffo"
       },
       "version": "0.0.21"
+    },
+    {
+      "bundle_patches": [],
+      "capabilities": [
+        "slider",
+        "detection"
+      ],
+      "host_patterns": [],
+      "kind": "solver",
+      "maintainer": "usemanusai",
+      "min_uc_version": "2.0.0",
+      "name": "UC Inpainting Slider Solver",
+      "notes": "Local unpacked solver for inpainting slider challenges (Aliyun Captcha 2.0 and relatives): locates the inpainted gap from the background and piece images, drives the slider, reads the verify response, and refreshes an ambiguous instance. UC_INPAINTING_SLIDER_EXTENSION_DIR overrides the path.",
+      "priority": 16,
+      "secret_fields": [],
+      "slug": "inpainting-slider",
+      "source": {
+        "path": "/opt/uc-extensions/inpainting_slider",
+        "type": "local"
+      },
+      "version": "1.0.0"
     },
     {
       "bundle_patches": [
@@ -185,6 +206,6 @@
       "version": "1.0.0"
     }
   ],
-  "generated_at": "2026-12-24T09:33:16.845Z",
+  "generated_at": "2026-12-31T00:12:51.662Z",
   "schema_version": 1
 }

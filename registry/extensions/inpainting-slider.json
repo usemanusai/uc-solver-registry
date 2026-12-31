@@ -1,0 +1,21 @@
+{
+  "slug": "inpainting-slider",
+  "name": "UC Inpainting Slider Solver",
+  "version": "1.0.0",
+  "kind": "solver",
+  "source": {
+    "type": "local",
+    "path": "/opt/uc-extensions/inpainting_slider"
+  },
+  "capabilities": [
+    "slider",
+    "detection"
+  ],
+  "priority": 16,
+  "host_patterns": [],
+  "secret_fields": [],
+  "bundle_patches": [],
+  "notes": "Local unpacked solver for inpainting slider challenges (Aliyun Captcha 2.0 and relatives): locates the inpainted gap from the background and piece images, drives the slider, reads the verify response, and refreshes an ambiguous instance. UC_INPAINTING_SLIDER_EXTENSION_DIR overrides the path.",
+  "maintainer": "usemanusai",
+  "min_uc_version": "2.0.0"
+}
