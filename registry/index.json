@@ -1,6 +1,28 @@
 {
-  "count": 8,
+  "count": 10,
   "extensions": [
+    {
+      "bundle_patches": [],
+      "capabilities": [
+        "recaptcha",
+        "detection"
+      ],
+      "host_patterns": [],
+      "kind": "solver",
+      "maintainer": "usemanusai",
+      "min_uc_version": "2.0.0",
+      "name": "Free AI ReCaptcha Solver by Raptor (Captcha Plugin)",
+      "notes": "Dedicated reCAPTCHA auto-open/auto-solve with a bundled neural network: clicks the image grid in the page and writes the token.",
+      "priority": 10,
+      "secret_fields": [],
+      "slug": "raptor-recaptcha",
+      "source": {
+        "id": "iomcoelgdkghlligeempdbfcaobodacg",
+        "type": "store",
+        "url": "https://chromewebstore.google.com/detail/free-ai-recaptcha-solver/iomcoelgdkghlligeempdbfcaobodacg"
+      },
+      "version": "0.2.4900"
+    },
     {
       "bundle_patches": [],
       "capabilities": [
@@ -22,6 +44,28 @@
         "url": "https://chromewebstore.google.com/detail/captcha-plugin-turnstile/ijmhjekchmipnifjiahkapifokdffffo"
       },
       "version": "0.0.21"
+    },
+    {
+      "bundle_patches": [],
+      "capabilities": [
+        "hcaptcha",
+        "detection"
+      ],
+      "host_patterns": [],
+      "kind": "solver",
+      "maintainer": "usemanusai",
+      "min_uc_version": "2.0.0",
+      "name": "hCaptcha Solver by NoneCap",
+      "notes": "Automatic hCaptcha solver for image grids, drag puzzles, and point-on-image challenges; 100 free solves a day with no account (registered once per network per day).",
+      "priority": 14,
+      "secret_fields": [],
+      "slug": "nonecap-hcaptcha",
+      "source": {
+        "id": "kahepbmokpbbkfognbmimpmnlfibcolf",
+        "type": "store",
+        "url": "https://chromewebstore.google.com/detail/hcaptcha-solver-by-noneca/kahepbmokpbbkfognbmimpmnlfibcolf"
+      },
+      "version": "0.3.123"
     },
     {
       "bundle_patches": [],
@@ -88,7 +132,7 @@
         "type": "store",
         "url": "https://chromewebstore.google.com/detail/captcha-helper/jdpjgicecfidnfbpfdnihpjhpjcahada"
       },
-      "version": "2.0.0"
+      "version": "2.0.1"
     },
     {
       "bundle_patches": [],
@@ -206,6 +250,6 @@
       "version": "1.0.0"
     }
   ],
-  "generated_at": "2026-12-31T00:12:51.662Z",
+  "generated_at": "2027-01-02T13:13:38.415Z",
   "schema_version": 1
 }
