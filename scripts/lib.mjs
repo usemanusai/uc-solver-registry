@@ -24,6 +24,9 @@ export const EXTENSIONS_DIR = join(REPO_ROOT, "registry", "extensions");
 /** The composed catalogue. */
 export const INDEX_PATH = join(REPO_ROOT, "registry", "index.json");
 
+/** The repository README, whose records table is generated from the index. */
+export const README_PATH = join(REPO_ROOT, "README.md");
+
 /** Capabilities that only a capture extension may claim. */
 export const CAPTURE_ONLY_CAPABILITIES = ["capture"];
 
