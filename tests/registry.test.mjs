@@ -7,6 +7,7 @@ import { zipSync, strToU8 } from "fflate";
 
 import {
   INDEX_PATH,
+  README_PATH,
   REPO_ROOT,
   buildIndex,
   buildValidator,
@@ -17,6 +18,13 @@ import {
   storeListingUrl,
   withoutTimestamp
 } from "../scripts/lib.mjs";
+import {
+  RECORDS_END,
+  RECORDS_START,
+  recordsProblems,
+  renderRecordsBlock,
+  spliceRecordsBlock
+} from "../scripts/records-table.mjs";
 import { crxPayload, readManifest } from "../scripts/verify-artifact.mjs";
 
 const record = (overrides = {}) => ({
@@ -246,6 +254,106 @@ describe("the index", () => {
 
   it("drops the timestamp when comparing", () => {
     assert.deepEqual(withoutTimestamp({ generated_at: "x", count: 1 }), { count: 1 });
+  });
+});
+
+describe("the README catalog", () => {
+  const readmeBody = async () => {
+    const readme = await readFile(README_PATH, "utf-8");
+    const start = readme.indexOf(RECORDS_START);
+    const end = readme.indexOf(RECORDS_END);
+    assert.ok(start !== -1 && end > start, "README.md needs the records markers");
+    return readme.slice(start + RECORDS_START.length, end);
+  };
+
+  it("lists every record in the index, in index order", async () => {
+    const committed = JSON.parse(await readFile(INDEX_PATH, "utf-8"));
+    const readme = await readFile(README_PATH, "utf-8");
+    assert.deepEqual(recordsProblems(readme, committed.extensions), []);
+    const body = await readmeBody();
+    const listed = [...body.matchAll(/^\| `([a-z0-9-]+)` \|/gm)].map((match) => match[1]);
+    assert.deepEqual(listed, committed.extensions.map((value) => value.slug));
+  });
+
+  it("states the record count and the source kinds", async () => {
+    const committed = JSON.parse(await readFile(INDEX_PATH, "utf-8"));
+    const kinds = committed.extensions.map((value) => value.source.type);
+    const count = (kind) => kinds.filter((value) => value === kind).length;
+    const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+    const body = await readmeBody();
+    const expected = `Ten records: ${words[count("store")]} \`store\`, ${words[count("artifact")]} \`artifact\`, ${words[count("local")]} \`local\`.`;
+    assert.ok(body.includes(expected), body.split("\n")[0]);
+  });
+
+  it("names each record's version, priority, capabilities and source", async () => {
+    const committed = JSON.parse(await readFile(INDEX_PATH, "utf-8"));
+    const body = await readmeBody();
+    for (const record of committed.extensions) {
+      const row = body.split("\n").find((line) => line.startsWith(`| \`${record.slug}\` |`));
+      assert.ok(row, `${record.slug} has no row in README.md`);
+      assert.ok(row.includes(`| \`${record.version}\` |`), `${record.slug}: version missing`);
+      assert.ok(row.includes(`| ${record.priority} |`), `${record.slug}: priority missing`);
+      for (const capability of record.capabilities) {
+        assert.ok(row.includes(`\`${capability}\``), `${record.slug}: capability ${capability} missing`);
+      }
+      if (record.source.type === "store") assert.ok(row.includes(record.source.id), `${record.slug}: store id missing`);
+      if (record.source.type === "artifact") assert.ok(row.includes(record.source.sha256), `${record.slug}: sha256 missing`);
+      if (record.source.type === "local") assert.ok(row.includes(record.source.path), `${record.slug}: local path missing`);
+    }
+  });
+});
+
+describe("the records table renderer", () => {
+  const sample = [
+    record({ slug: "zeta", name: "Zeta", priority: 20, capabilities: ["image_text"] }),
+    record({
+      slug: "alpha",
+      name: "Alpha",
+      priority: 10,
+      capabilities: ["recaptcha", "detection"],
+      source: { type: "artifact", url: "https://example.com/a.zip", format: "zip", sha256: "b".repeat(64) }
+    }),
+    record({
+      slug: "local-one",
+      name: "Local One",
+      priority: 30,
+      source: { type: "local", path: "/opt/local-one" },
+      secret_fields: ["api_key"]
+    })
+  ];
+
+  it("renders a row per record with a summary of the source kinds", () => {
+    const block = renderRecordsBlock(sample);
+    const lines = block.split("\n");
+    assert.equal(lines[0], "Three records: one `store`, one `artifact`, one `local`. Generated from `registry/index.json` by `npm run build`; do not edit by hand.");
+    assert.deepEqual(
+      lines.filter((line) => line.startsWith("| `")).map((line) => line.split("|")[1].trim()),
+      ["`zeta`", "`alpha`", "`local-one`"]
+    );
+    assert.ok(block.includes("`api_key`"), "secret fields are listed");
+    assert.ok(block.includes("`/opt/local-one`"), "local path is listed");
+    assert.ok(block.includes("b".repeat(64)), "artifact digest is listed");
+  });
+
+  it("splices the block between the markers", () => {
+    const readme = `# Title\n\n${RECORDS_START}\nold\n${RECORDS_END}\n\n## Next\n`;
+    const updated = spliceRecordsBlock(readme, sample);
+    assert.ok(updated.startsWith("# Title\n\n" + RECORDS_START + "\n"));
+    assert.ok(updated.endsWith(RECORDS_END + "\n\n## Next\n"));
+    assert.deepEqual(recordsProblems(updated, sample), []);
+  });
+
+  it("reports a stale block", () => {
+    const readme = `${RECORDS_START}\n| only a header |\n${RECORDS_END}\n`;
+    assert.deepEqual(recordsProblems(readme, sample), [
+      "README.md records table is out of date; run `npm run build` and commit the result"
+    ]);
+  });
+
+  it("reports missing markers", () => {
+    assert.equal(recordsProblems("# no markers\n", sample).length, 1);
+    assert.match(recordsProblems(`${RECORDS_END}\n${RECORDS_START}\n`, sample)[0], /missing/);
+    assert.throws(() => spliceRecordsBlock("# no markers\n", sample), /missing/);
   });
 });
 
