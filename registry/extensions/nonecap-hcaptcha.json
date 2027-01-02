@@ -1,0 +1,22 @@
+{
+  "slug": "nonecap-hcaptcha",
+  "name": "hCaptcha Solver by NoneCap",
+  "version": "0.3.123",
+  "kind": "solver",
+  "source": {
+    "type": "store",
+    "id": "kahepbmokpbbkfognbmimpmnlfibcolf",
+    "url": "https://chromewebstore.google.com/detail/hcaptcha-solver-by-noneca/kahepbmokpbbkfognbmimpmnlfibcolf"
+  },
+  "capabilities": [
+    "hcaptcha",
+    "detection"
+  ],
+  "priority": 14,
+  "host_patterns": [],
+  "secret_fields": [],
+  "bundle_patches": [],
+  "notes": "Automatic hCaptcha solver for image grids, drag puzzles, and point-on-image challenges; 100 free solves a day with no account (registered once per network per day).",
+  "maintainer": "usemanusai",
+  "min_uc_version": "2.0.0"
+}

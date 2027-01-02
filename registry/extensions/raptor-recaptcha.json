@@ -1,0 +1,22 @@
+{
+  "slug": "raptor-recaptcha",
+  "name": "Free AI ReCaptcha Solver by Raptor (Captcha Plugin)",
+  "version": "0.2.4900",
+  "kind": "solver",
+  "source": {
+    "type": "store",
+    "id": "iomcoelgdkghlligeempdbfcaobodacg",
+    "url": "https://chromewebstore.google.com/detail/free-ai-recaptcha-solver/iomcoelgdkghlligeempdbfcaobodacg"
+  },
+  "capabilities": [
+    "recaptcha",
+    "detection"
+  ],
+  "priority": 10,
+  "host_patterns": [],
+  "secret_fields": [],
+  "bundle_patches": [],
+  "notes": "Dedicated reCAPTCHA auto-open/auto-solve with a bundled neural network: clicks the image grid in the page and writes the token.",
+  "maintainer": "usemanusai",
+  "min_uc_version": "2.0.0"
+}
